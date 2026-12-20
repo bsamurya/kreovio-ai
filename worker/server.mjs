@@ -64,8 +64,15 @@ async function downloadMedia(value, expectedKind, targetPath) {
   if (!allowed.includes(contentType)) throw new Error(`Unsupported ${expectedKind} media type: ${contentType || "unknown"}.`);
   const declared = Number(response.headers.get("content-length") || 0);
   if (declared > MAX_MEDIA_BYTES) throw new Error("Media file exceeds the 25 MB limit.");
-  const bytes = Buffer.from(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > MAX_MEDIA_BYTES) throw new Error("Media file is empty or exceeds the 25 MB limit.");
+  const chunks = [];
+  let downloaded = 0;
+  for await (const chunk of response.body) {
+    downloaded += chunk.length;
+    if (downloaded > MAX_MEDIA_BYTES) throw new Error("Media file exceeds the 25 MB limit.");
+    chunks.push(chunk);
+  }
+  const bytes = Buffer.concat(chunks);
+  if (!bytes.length) throw new Error("Media file is empty.");
   const extensions = {
     "image/jpeg": ".jpg",
     "image/png": ".png",
