@@ -18,12 +18,16 @@ Build a public, affordable AI video-creation platform:
 ## Current foundation
 - Next.js App Router + React + TypeScript project scaffold.
 - Initial responsive Kreovio studio UI.
+- Script-to-scene planning API with validation, draft scene segmentation and duration estimates.
+- Studio now calls the planning API and displays scene cards.
+- GitHub Actions CI workflow added for lint and production build; a run has not yet been observed.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
 - Explicit UI notice that rendering is not connected yet.
 
 ## Not implemented yet
-- Actual AI video generation/rendering.
+- Actual AI video generation/rendering (not yet integrated).
+- Automated build result is not yet confirmed; GitHub Actions workflow run has not appeared in the connector check.
 - Scene planning and video stitching.
 - Text-to-speech and voice selection.
 - Music/SFX and subtitle generation.
