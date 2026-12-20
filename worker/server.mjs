@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { extname, join } from "node:path";
+import { join } from "node:path";
 
 const PORT = Number(process.env.PORT || 8080);
 const TOKEN = process.env.KREOVIO_RENDER_TOKEN || "";
