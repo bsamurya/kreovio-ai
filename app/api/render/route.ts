@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const workerUrl = process.env.KREOVIO_RENDER_WORKER_URL;
   const workerToken = process.env.KREOVIO_RENDER_TOKEN;
 
-  if (!workerUrl || !workerToken) {
+  if (process.env.KREOVIO_RENDER_ENABLED !== "true" || !workerUrl || !workerToken) {
     return Response.json(
       { error: "Video rendering is not configured yet. Connect the private render worker first." },
       { status: 503 }
