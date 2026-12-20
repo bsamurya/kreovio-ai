@@ -66,7 +66,21 @@ async function downloadMedia(value, expectedKind, targetPath) {
   if (declared > MAX_MEDIA_BYTES) throw new Error("Media file exceeds the 25 MB limit.");
   const bytes = Buffer.from(await response.arrayBuffer());
   if (!bytes.length || bytes.length > MAX_MEDIA_BYTES) throw new Error("Media file is empty or exceeds the 25 MB limit.");
-  await writeFile(targetPath, bytes);
+  const extensions = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "audio/mpeg": ".mp3",
+    "audio/mp3": ".mp3",
+    "audio/wav": ".wav",
+    "audio/x-wav": ".wav",
+    "audio/aac": ".aac",
+    "audio/mp4": ".m4a",
+    "audio/ogg": ".ogg"
+  };
+  const finalPath = targetPath + extensions[contentType];
+  await writeFile(finalPath, bytes);
+  return finalPath;
 }
 
 function timestamp(seconds) {
@@ -123,12 +137,10 @@ async function render(payload) {
   try {
     const imagePaths = [];
     for (let i = 0; i < payload.scenes.length; i += 1) {
-      const path = join(dir, `scene-${i}.img`);
-      await downloadMedia(payload.scenes[i].imageUrl, "image", path);
+      const path = await downloadMedia(payload.scenes[i].imageUrl, "image", join(dir, `scene-${i}`));
       imagePaths.push(path);
     }
-    const audioPath = join(dir, "voiceover.audio");
-    await downloadMedia(payload.voiceoverUrl, "audio", audioPath);
+    const audioPath = await downloadMedia(payload.voiceoverUrl, "audio", join(dir, "voiceover"));
     const srtPath = join(dir, "captions.srt");
     await writeFile(srtPath, makeSrt(payload.scenes), "utf8");
 
