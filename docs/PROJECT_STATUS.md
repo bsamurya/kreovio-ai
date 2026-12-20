@@ -21,12 +21,14 @@ Build a public, affordable AI video-creation platform:
 - Script-to-scene planning API with validation, draft scene segmentation, duration estimates and style/format-aware visual direction briefs.
 - Studio sends selected language, aspect ratio and visual style to the planner; scene cards show draft visual direction.
 - Studio now calls the planning API and displays scene cards.
-- GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2.
+- GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2; worker/API commits are being verified in CI.
+- CI now checks production dependency vulnerabilities with `npm audit --omit=dev`.
 - CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
 - Next.js and matching eslint-config-next updated to 15.5.31; the dependency-update CI run passed. npm install still reports 2 vulnerabilities (1 moderate, 1 high), requiring audit follow-up.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
-- Private FFmpeg render worker, Dockerfile and authenticated render API endpoint added; worker syntax is included in CI checks.
+- Private FFmpeg render worker, Dockerfile and server-to-worker token-authenticated render API endpoint added; worker syntax is included in CI checks.
+- Render API is feature-gated and disabled by default until user authentication, rate limits and media providers are ready.
 - Worker accepts pre-generated HTTPS media from allowlisted hosts, assembles scene images with voiceover audio, and adds a selectable subtitle track.
 - Explicit UI notice that the Studio does not yet trigger rendering.
 
