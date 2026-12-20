@@ -18,16 +18,19 @@ Build a public, affordable AI video-creation platform:
 ## Current foundation
 - Next.js App Router + React + TypeScript project scaffold.
 - Initial responsive Kreovio studio UI.
-- Script-to-scene planning API with validation, draft scene segmentation and duration estimates.
+- Script-to-scene planning API with validation, draft scene segmentation, duration estimates and style/format-aware visual direction briefs.
+- Studio sends selected language, aspect ratio and visual style to the planner; scene cards show draft visual direction.
 - Studio now calls the planning API and displays scene cards.
-- GitHub Actions CI workflow added for lint and production build; a run has not yet been observed.
+- GitHub Actions lint and production build both passed on the latest completed pre-dependency-update runs.
+- CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
+- Next.js and matching eslint-config-next updated to 15.5.31 for December 2026 security fixes; CI verification is pending.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
 - Explicit UI notice that rendering is not connected yet.
 
 ## Not implemented yet
 - Actual AI video generation/rendering (not yet integrated).
-- Automated build result is not yet confirmed; GitHub Actions workflow run has not appeared in the connector check.
+- Latest dependency and scene-planner commits are awaiting CI verification.
 - Scene planning and video stitching.
 - Text-to-speech and voice selection.
 - Music/SFX and subtitle generation.
@@ -36,7 +39,7 @@ Build a public, affordable AI video-creation platform:
 - Deployment and production monitoring.
 
 ## Next engineering steps
-1. Run install, lint and production build; fix any errors.
+1. Complete CI verification of the patched dependencies and scene-planner v2.
 2. Select and test a realistic video generation provider/model and cost/latency.
 3. Implement script-to-scene planning API and provider adapter.
 4. Add voice generation, subtitles, asset storage and FFmpeg assembly.
