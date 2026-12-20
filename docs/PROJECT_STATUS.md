@@ -21,10 +21,10 @@ Build a public, affordable AI video-creation platform:
 - Script-to-scene planning API with validation, draft scene segmentation, duration estimates and style/format-aware visual direction briefs.
 - Studio sends selected language, aspect ratio and visual style to the planner; scene cards show draft visual direction.
 - Studio now calls the planning API and displays scene cards.
-- GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2; worker/API commits are being verified in CI.
+- Latest GitHub Actions run for the current branch passed all checks: production dependency audit, render-worker syntax, ESLint and Next.js production build.
 - CI now checks production dependency vulnerabilities with `npm audit --omit=dev`.
 - CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
-- Next.js and matching eslint-config-next updated to 15.5.31; the dependency-update CI run passed. The production audit identified vulnerable transitive PostCSS (<=8.5.22); a root npm override to PostCSS ^8.5.35 has been committed, and the updated audit/build verification is pending.
+- Next.js and matching eslint-config-next are updated to 15.5.31. A root npm override to PostCSS ^8.5.35 resolves the production audit finding; the latest CI run confirms the production audit passes.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
 - Private FFmpeg render worker, Dockerfile and server-to-worker token-authenticated render API endpoint added; worker syntax is included in CI checks.
@@ -34,7 +34,7 @@ Build a public, affordable AI video-creation platform:
 
 ## Not implemented yet
 - AI image/video generation and Hindi voiceover providers are not yet integrated; the FFmpeg compositor currently consumes pre-generated media URLs.
-- CI verification of the latest worker and API commits is pending.
+- CI verification of the latest worker/API and dependency changes is passing.
 - Automated scene-to-media generation, scene transitions/motion, voiceover generation and provider orchestration.
 - Text-to-speech and voice selection.
 - Music/SFX generation and mixing.
@@ -42,14 +42,21 @@ Build a public, affordable AI video-creation platform:
 - Authorized video URL ingestion and source-rights checks.
 - Deployment and production monitoring.
 
+## Next milestone: first complete Hindi-narrated MP4
+Acceptance criteria:
+- Generate a complete Hindi voiceover from the supplied script.
+- Generate or select original/licensed visuals for every planned scene.
+- Assemble narration, visuals and readable subtitles into one MP4.
+- Provide a downloadable MP4 that plays in VLC and Windows Media Player.
+- Verify the exported file with ffprobe and an actual playback test.
+
 ## Next engineering steps
-1. Complete CI verification of the render worker, render API and patched dependencies.
-2. Select and integrate licensed image/video and Hindi TTS providers without spending paid credits before approval.
-3. Test end-to-end MP4 rendering with approved image/audio assets and verify output playback.
-4. Implement provider adapters and connect scene planning to generated media.
-5. Add voice generation, subtitles, asset storage and FFmpeg assembly.
-6. Add job status/progress, export/download, then authentication and persistence.
-7. Test end-to-end before public beta.
+1. Evaluate Hindi TTS options (IndicF5 / Indic-Speak and hosted alternatives), including license, access, compute and cost; do not make paid calls without approval.
+2. Choose a legally usable visual-generation path and document its cost/compute requirements.
+3. Build provider adapters and connect scene planning to generated media.
+4. Add narration, subtitle timing and FFmpeg assembly, then produce the first complete MP4.
+5. Add job status/progress and export/download UI.
+6. Run an end-to-end playback test before expanding features or public beta.
 
 ## Launch target
 The previously discussed target is 10 January 2027. This is an ambitious beta target, not a guarantee; launch readiness depends on a working and tested end-to-end render pipeline.
