@@ -24,7 +24,9 @@ export default function Home() {
   const [language, setLanguage] = useState("Hindi");
   const [format, setFormat] = useState("16:9");
   const [style, setStyle] = useState("Cinematic");
-  const [notice, setNotice] = useState("");\n  const [scenes, setScenes] = useState<PlannedScene[]>([]);\n  const [isPlanning, setIsPlanning] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [scenes, setScenes] = useState<PlannedScene[]>([]);
+  const [isPlanning, setIsPlanning] = useState(false);
   const wordCount = useMemo(
     () => script.trim().split(/\s+/).filter(Boolean).length,
     [script]
