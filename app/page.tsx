@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number };
+type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number; visualBrief: string };
 
 const examples = [
   {
@@ -46,7 +46,7 @@ export default function Home() {
       const response = await fetch("/api/plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ script })
+        body: JSON.stringify({ script, language, format, style })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not prepare the scene plan.");
@@ -120,7 +120,7 @@ export default function Home() {
               ))}
             </div>
             {notice && <p className="notice" role="status">{notice}</p>}
-            {scenes.length > 0 && <section className="scene-results" aria-live="polite"><h3>Draft scene plan</h3>{scenes.map((scene) => <article className="scene-card" key={scene.number}><strong>Scene {scene.number}: {scene.title}</strong><p>{scene.narration}</p><small>Estimated duration: {scene.estimatedSeconds}s</small></article>)}</section>}
+            {scenes.length > 0 && <section className="scene-results" aria-live="polite"><h3>Draft scene plan</h3>{scenes.map((scene) => <article className="scene-card" key={scene.number}><strong>Scene {scene.number}: {scene.title}</strong><p>{scene.narration}</p><small>Estimated duration: {scene.estimatedSeconds}s</small><p className="scene-visual-brief"><strong>Visual direction draft:</strong> {scene.visualBrief}</p></article>)}</section>}
             <button className="primary-button" onClick={prepareProject} disabled={isPlanning}>
               {isPlanning ? "Preparing brief..." : "Prepare video brief"} <span>→</span>
             </button>
