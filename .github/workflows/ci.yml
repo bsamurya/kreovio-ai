@@ -21,6 +21,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Check render worker syntax
         run: node --check worker/server.mjs
       - name: Run lint
