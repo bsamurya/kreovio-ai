@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-const examples = [
+type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number };\n\nconst examples = [
   {
     label: "Product story",
     text: "A small idea can change an ordinary day. Show a creator discovering a simple solution, using it, and sharing the result with a friend."
@@ -22,18 +22,36 @@ export default function Home() {
   const [language, setLanguage] = useState("Hindi");
   const [format, setFormat] = useState("16:9");
   const [style, setStyle] = useState("Cinematic");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState("");\n  const [scenes, setScenes] = useState<PlannedScene[]>([]);\n  const [isPlanning, setIsPlanning] = useState(false);
   const wordCount = useMemo(
     () => script.trim().split(/\s+/).filter(Boolean).length,
     [script]
   );
 
-  function prepareProject() {
+  async function prepareProject() {
     if (script.trim().length < 30) {
       setNotice("Please add a little more detail (at least 30 characters) to your script.");
+      setScenes([]);
       return;
     }
-    setNotice("Your script is ready. The video-rendering engine is the next integration; no video has been rendered yet.");
+    setIsPlanning(true);
+    setNotice("");
+    setScenes([]);
+    try {
+      const response = await fetch("/api/plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not prepare the scene plan.");
+      setScenes(data.scenes);
+      setNotice("Scene breakdown prepared. This is a planning preview; no video has been rendered yet.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setIsPlanning(false);
+    }
   }
 
   return (
