@@ -27,6 +27,7 @@ See [worker/README.md](worker/README.md) for Docker setup, required environment 
 
 The worker needs:
 - `KREOVIO_RENDER_TOKEN`
+- `KREOVIO_RENDER_ENABLED=true` only after authentication, rate limits and provider integrations are ready (default is `false`).
 - `ALLOWED_MEDIA_HOSTS` (exact HTTPS hostnames for trusted media storage)
 
 The Next.js API additionally needs:
