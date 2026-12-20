@@ -38,6 +38,8 @@ jobs:
           path: artifacts/kreovio-hindi-smoke-test.mp4
           if-no-files-found: error
           retention-days: 7
+      - name: Run provider contract tests
+        run: npm test
       - name: Run lint
         run: npm run lint
       - name: Build application
