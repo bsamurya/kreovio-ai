@@ -67,3 +67,14 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - Do not deploy publicly or spend paid credits without explicit approval.
 - Prefer free/open-source options where quality and compute availability are practical; be transparent about unavoidable generation costs.
 - Maintain this record as architecture, files, bugs and decisions change.
+
+
+## Provider boundary and cost-estimation foundation (20 December 2026)
+- Added `lib/providers/catalog.ts` with local-only gross list-price estimates for Google Cloud TTS Standard and fal.ai FLUX.2 [dev].
+- Added `POST /api/estimate`; it validates estimate inputs and calculates indicative costs locally. It does not contact a provider.
+- Added `lib/providers/paid-generation-guard.ts`; paid generation is deny-by-default and requires a server-side feature flag and approval token. A production-ready approval workflow still requires authenticated per-job approvals; a browser boolean must never authorize spending.
+- Added provider integration notes in `lib/providers/README.md`.
+- Replaced generic provider key placeholders in `.env.example` with explicit Google Cloud TTS and fal.ai placeholders. All values remain blank; paid generation and rendering remain disabled.
+- No provider SDKs or live API adapters are connected yet. No API call, credit use, purchase or deployment occurred.
+- Cost estimates are gross list-price assumptions, not a guaranteed invoice: free quota, account discounts, taxes, retries and provider price changes may alter the result. Re-verify prices and commercial terms before enabling a provider.
+- Next: implement mocked provider adapter contracts and tests, then a secure authenticated per-job approval/usage system before any live provider call.
