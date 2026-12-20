@@ -92,3 +92,11 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - The successful smoke-test run emitted a GitHub Actions runtime warning because `actions/upload-artifact@v4` still targeted deprecated Node.js 20.
 - Updated the workflow to `actions/upload-artifact@v6`, which runs on Node.js 24. Hosted runner version observed in the affected run was 2.338.2, above the action's documented 2.327.1 minimum.
 - This is a maintenance warning, not a failed test. Confirm the warning is gone in the follow-up CI run.
+
+
+## Provider contract test foundation (20 December 2026)
+- Added dependency-free provider request/response contracts for Hindi narration and scene-image generation.
+- Added strict input bounds, HTTPS-only asset URL validation, and allowed audio/image content-type checks.
+- Added deterministic mock-only provider fixtures and Node's built-in test suite; tests make no network calls and cannot be mistaken for production media.
+- Added `npm test` and wired provider contract tests into GitHub Actions.
+- These are interface/validation tests only: no Google Cloud TTS or fal.ai live adapter has been connected, and no paid generation has occurred.
