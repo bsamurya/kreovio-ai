@@ -24,7 +24,7 @@ Build a public, affordable AI video-creation platform:
 - GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2; worker/API commits are being verified in CI.
 - CI now checks production dependency vulnerabilities with `npm audit --omit=dev`.
 - CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
-- Next.js and matching eslint-config-next updated to 15.5.31; the dependency-update CI run passed. npm install still reports 2 vulnerabilities (1 moderate, 1 high), requiring audit follow-up.
+- Next.js and matching eslint-config-next updated to 15.5.31; the dependency-update CI run passed. The production audit identified vulnerable transitive PostCSS (<=8.5.22); a root npm override to PostCSS ^8.5.35 has been committed, and the updated audit/build verification is pending.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
 - Private FFmpeg render worker, Dockerfile and server-to-worker token-authenticated render API endpoint added; worker syntax is included in CI checks.
