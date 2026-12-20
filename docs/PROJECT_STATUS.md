@@ -78,3 +78,11 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - No provider SDKs or live API adapters are connected yet. No API call, credit use, purchase or deployment occurred.
 - Cost estimates are gross list-price assumptions, not a guaranteed invoice: free quota, account discounts, taxes, retries and provider price changes may alter the result. Re-verify prices and commercial terms before enabling a provider.
 - Next: implement mocked provider adapter contracts and tests, then a secure authenticated per-job approval/usage system before any live provider call.
+
+
+## Offline Hindi MP4 pipeline smoke test (20 December 2026)
+- Added `worker/smoke-test.mjs`: creates two deterministic test frames, synthesizes Hindi speech with the offline eSpeak NG Hindi voice, adds Hindi subtitle cues, encodes an MP4 with FFmpeg, and verifies video/audio/subtitle streams and duration with ffprobe.
+- CI installs FFmpeg and eSpeak NG, runs the smoke test, and uploads the generated MP4 as a short-lived GitHub Actions artifact (`kreovio-hindi-smoke-test`, 7-day retention).
+- The worker Docker image now includes eSpeak NG for an offline baseline voice path.
+- This validates the media assembly/export path without paid API calls. The test visuals are generated color-frame fixtures and eSpeak NG is a basic robotic offline voice; it does NOT validate production-quality AI visuals, natural Hindi narration, per-script scene generation, hosted downloads, or the complete Studio UI workflow.
+- The smoke test must pass in GitHub Actions before claiming the offline MP4 pipeline is verified. Retrieve/play the artifact separately to complete playback verification.
