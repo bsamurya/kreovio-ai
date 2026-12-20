@@ -86,3 +86,9 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - The worker Docker image now includes eSpeak NG for an offline baseline voice path.
 - This validates the media assembly/export path without paid API calls. The test visuals are generated color-frame fixtures and eSpeak NG is a basic robotic offline voice; it does NOT validate production-quality AI visuals, natural Hindi narration, per-script scene generation, hosted downloads, or the complete Studio UI workflow.
 - The smoke test must pass in GitHub Actions before claiming the offline MP4 pipeline is verified. Retrieve/play the artifact separately to complete playback verification.
+
+
+## CI warning cleanup (20 December 2026)
+- The successful smoke-test run emitted a GitHub Actions runtime warning because `actions/upload-artifact@v4` still targeted deprecated Node.js 20.
+- Updated the workflow to `actions/upload-artifact@v6`, which runs on Node.js 24. Hosted runner version observed in the affected run was 2.338.2, above the action's documented 2.327.1 minimum.
+- This is a maintenance warning, not a failed test. Confirm the warning is gone in the follow-up CI run.
