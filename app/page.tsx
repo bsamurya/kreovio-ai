@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 
-type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number };\n\nconst examples = [
+type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number };
+
+const examples = [
   {
     label: "Product story",
     text: "A small idea can change an ordinary day. Show a creator discovering a simple solution, using it, and sharing the result with a friend."
