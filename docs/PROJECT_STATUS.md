@@ -23,17 +23,19 @@ Build a public, affordable AI video-creation platform:
 - Studio now calls the planning API and displays scene cards.
 - GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2.
 - CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
-- Next.js and matching eslint-config-next updated to 15.5.31 for December 2026 security fixes; CI verification is pending.
+- Next.js and matching eslint-config-next updated to 15.5.31; the dependency-update CI run passed. npm install still reports 2 vulnerabilities (1 moderate, 1 high), requiring audit follow-up.
 - Script input, example prompts, word count and character count.
 - Language, aspect ratio and visual-style selectors.
-- Explicit UI notice that rendering is not connected yet.
+- Private FFmpeg render worker, Dockerfile and authenticated render API endpoint added; worker syntax is included in CI checks.
+- Worker accepts pre-generated HTTPS media from allowlisted hosts, assembles scene images with voiceover audio, and adds a selectable subtitle track.
+- Explicit UI notice that the Studio does not yet trigger rendering.
 
 ## Not implemented yet
 - AI image/video generation and Hindi voiceover providers are not yet integrated; the FFmpeg compositor currently consumes pre-generated media URLs.
-- FFmpeg render worker, Dockerfile and private render API have been added; CI verification is pending.
+- CI verification of the latest worker and API commits is pending.
 - Automated scene-to-media generation, scene transitions/motion, voiceover generation and provider orchestration.
 - Text-to-speech and voice selection.
-- Music/SFX and subtitle generation.
+- Music/SFX generation and mixing.
 - User accounts, projects database, storage and billing/usage limits.
 - Authorized video URL ingestion and source-rights checks.
 - Deployment and production monitoring.
