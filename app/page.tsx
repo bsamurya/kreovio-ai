@@ -24,7 +24,7 @@ export default function Home() {
   const [style, setStyle] = useState("Cinematic");
   const [notice, setNotice] = useState("");
   const wordCount = useMemo(
-    () => script.trim().split(/\\s+/).filter(Boolean).length,
+    () => script.trim().split(/\s+/).filter(Boolean).length,
     [script]
   );
 
