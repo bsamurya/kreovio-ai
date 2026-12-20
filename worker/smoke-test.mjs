@@ -13,7 +13,7 @@ const run = (command, args) => new Promise((resolvePromise, reject) => {
   child.on("close", (code) => code === 0 ? resolvePromise() : reject(new Error(`${command} failed (${code}): ${stderr}`)));
 });
 function ppm(path, width, height, colorA, colorB) {
-  const header = Buffer.from(`P6\\n${width} ${height}\\n255\\n`);
+  const header = Buffer.from(`P6\n${width} ${height}\n255\n`);
   const pixels = Buffer.alloc(width * height * 3);
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const color = y < height / 2 ? colorA : colorB;
@@ -33,7 +33,7 @@ try {
   await ppm(second, 1280, 720, [65, 35, 48], [25, 25, 38]);
   const hindi = "नमस्कार! यह क्रेवियो का हिंदी वीडियो परीक्षण है। अब आपकी कहानी को आवाज़, दृश्य और उपशीर्षक के साथ वीडियो में बदला जा रहा है।";
   await run("espeak-ng", ["-v", "hi", "-s", "135", "-w", audio, hindi]);
-  await writeFile(subtitles, "1\\n00:00:00,000 --> 00:00:04,000\\nनमस्कार! यह क्रेवियो का हिंदी वीडियो परीक्षण है।\\n\\n2\\n00:00:04,000 --> 00:00:09,000\\nकहानी, आवाज़ और दृश्य एक वीडियो में।\\n", "utf8");
+  await writeFile(subtitles, "1\n00:00:00,000 --> 00:00:04,000\nनमस्कार! यह क्रेवियो का हिंदी वीडियो परीक्षण है।\n\n2\n00:00:04,000 --> 00:00:09,000\nकहानी, आवाज़ और दृश्य एक वीडियो में।\n", "utf8");
   await run("ffmpeg", [
     "-hide_banner", "-loglevel", "error", "-y",
     "-loop", "1", "-framerate", "25", "-t", "4", "-i", first,
@@ -61,7 +61,7 @@ try {
   }
   const stat = await readFile(output);
   if (stat.length < 10000) throw new Error("MP4 output is unexpectedly small.");
-  process.stdout.write(JSON.stringify({ ok: true, output, bytes: stat.length, durationSeconds: Number(metadata.format.duration), streams: metadata.streams, voice: "espeak-ng Hindi (offline test voice)", note: "Pipeline smoke test only; generated test visuals and robotic offline Hindi voice are not production AI media." }, null, 2) + "\\n");
+  process.stdout.write(JSON.stringify({ ok: true, output, bytes: stat.length, durationSeconds: Number(metadata.format.duration), streams: metadata.streams, voice: "espeak-ng Hindi (offline test voice)", note: "Pipeline smoke test only; generated test visuals and robotic offline Hindi voice are not production AI media." }, null, 2) + "\n");
 } finally {
   await rm(work, { recursive: true, force: true });
 }
