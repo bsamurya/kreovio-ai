@@ -32,7 +32,7 @@ jobs:
       - name: Run offline Hindi MP4 smoke test
         run: node worker/smoke-test.mjs artifacts/kreovio-hindi-smoke-test.mp4
       - name: Upload verified MP4 smoke-test artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kreovio-hindi-smoke-test
           path: artifacts/kreovio-hindi-smoke-test.mp4
