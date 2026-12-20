@@ -26,7 +26,7 @@ button,textarea,select{font:inherit}
 .orbit-two{width:290px;height:290px;right:9%;top:98px;border-color:rgba(181,243,107,.08)}
 .hero-glow{position:absolute;width:240px;height:240px;right:12%;top:120px;background:rgba(130,190,70,.09);filter:blur(80px);border-radius:50%}
 .workspace{padding:52px 0 90px;border-top:1px solid var(--line)}
-.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
 .section-heading h2,.workflow h2{font:500 32px 'Space Grotesk',sans-serif;letter-spacing:-1.3px;margin:10px 0 0}
 .draft-status{font-size:9px;letter-spacing:1.4px;color:#a3adbb;display:flex;align-items:center;gap:8px}
 .draft-status span{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
