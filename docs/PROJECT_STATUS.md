@@ -21,7 +21,7 @@ Build a public, affordable AI video-creation platform:
 - Script-to-scene planning API with validation, draft scene segmentation, duration estimates and style/format-aware visual direction briefs.
 - Studio sends selected language, aspect ratio and visual style to the planner; scene cards show draft visual direction.
 - Studio now calls the planning API and displays scene cards.
-- GitHub Actions lint and production build both passed on the latest completed pre-dependency-update runs.
+- GitHub Actions lint and production build passed after the Next.js security update and Scene Planner V2.
 - CSS, ESLint config and GitHub Actions Node 24 warning fixes each passed CI.
 - Next.js and matching eslint-config-next updated to 15.5.31 for December 2026 security fixes; CI verification is pending.
 - Script input, example prompts, word count and character count.
@@ -29,9 +29,9 @@ Build a public, affordable AI video-creation platform:
 - Explicit UI notice that rendering is not connected yet.
 
 ## Not implemented yet
-- Actual AI video generation/rendering (not yet integrated).
-- Latest dependency and scene-planner commits are awaiting CI verification.
-- Scene planning and video stitching.
+- AI image/video generation and Hindi voiceover providers are not yet integrated; the FFmpeg compositor currently consumes pre-generated media URLs.
+- FFmpeg render worker, Dockerfile and private render API have been added; CI verification is pending.
+- Automated scene-to-media generation, scene transitions/motion, voiceover generation and provider orchestration.
 - Text-to-speech and voice selection.
 - Music/SFX and subtitle generation.
 - User accounts, projects database, storage and billing/usage limits.
@@ -39,12 +39,13 @@ Build a public, affordable AI video-creation platform:
 - Deployment and production monitoring.
 
 ## Next engineering steps
-1. Complete CI verification of the patched dependencies and scene-planner v2.
-2. Select and test a realistic video generation provider/model and cost/latency.
-3. Implement script-to-scene planning API and provider adapter.
-4. Add voice generation, subtitles, asset storage and FFmpeg assembly.
-5. Add job status/progress, export/download, then authentication and persistence.
-6. Test end-to-end before public beta.
+1. Complete CI verification of the render worker, render API and patched dependencies.
+2. Select and integrate licensed image/video and Hindi TTS providers without spending paid credits before approval.
+3. Test end-to-end MP4 rendering with approved image/audio assets and verify output playback.
+4. Implement provider adapters and connect scene planning to generated media.
+5. Add voice generation, subtitles, asset storage and FFmpeg assembly.
+6. Add job status/progress, export/download, then authentication and persistence.
+7. Test end-to-end before public beta.
 
 ## Launch target
 The previously discussed target is 10 January 2027. This is an ambitious beta target, not a guarantee; launch readiness depends on a working and tested end-to-end render pipeline.
