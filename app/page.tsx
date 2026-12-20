@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number };
 
@@ -61,10 +62,10 @@ export default function Home() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Kreovio home">
+        <Link className="brand" href="/" aria-label="Kreovio home">
           <span className="brand-mark">K</span>
           <span>Kreovio<span className="brand-dot">.</span>ai</span>
-        </a>
+        </Link>
         <nav className="topnav" aria-label="Main navigation">
           <a href="#workspace">Studio</a>
           <a href="#workflow">How it works</a>
@@ -119,8 +120,9 @@ export default function Home() {
               ))}
             </div>
             {notice && <p className="notice" role="status">{notice}</p>}
-            <button className="primary-button" onClick={prepareProject}>
-              Prepare video brief <span>→</span>
+            {scenes.length > 0 && <section className="scene-results" aria-live="polite"><h3>Draft scene plan</h3>{scenes.map((scene) => <article className="scene-card" key={scene.number}><strong>Scene {scene.number}: {scene.title}</strong><p>{scene.narration}</p><small>Estimated duration: {scene.estimatedSeconds}s</small></article>)}</section>}
+            <button className="primary-button" onClick={prepareProject} disabled={isPlanning}>
+              {isPlanning ? "Preparing brief..." : "Prepare video brief"} <span>→</span>
             </button>
             <p className="honest-note">This early build prepares your brief only. Actual video generation is not connected yet.</p>
           </div>
@@ -170,7 +172,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand" href="/"><span className="brand-mark">K</span><span>Kreovio<span className="brand-dot">.</span>ai</span></a>
+        <Link className="brand" href="/"><span className="brand-mark">K</span><span>Kreovio<span className="brand-dot">.</span>ai</span></Link>
         <span>Make something that moves.</span>
         <span>© 2026 Kreovio.ai · Early build</span>
       </footer>
