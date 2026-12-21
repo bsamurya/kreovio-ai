@@ -100,3 +100,12 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - Added deterministic mock-only provider fixtures and Node's built-in test suite; tests make no network calls and cannot be mistaken for production media.
 - Added `npm test` and wired provider contract tests into GitHub Actions.
 - These are interface/validation tests only: no Google Cloud TTS or fal.ai live adapter has been connected, and no paid generation has occurred.
+
+
+## Mock scene orchestration foundation (21 December 2026)
+- Added `lib/providers/orchestration.mjs` to connect planned scene narration and visual briefs to injected narration/image provider adapters.
+- Added tests for multi-scene orchestration, invalid scene counts, and missing adapters.
+- The current mock provider set returns deliberately non-routable `.test` fixture URLs. The orchestration result is explicitly marked `preview-only` and `renderReady: false`; it cannot be mistaken for generated media or a playable MP4.
+- Expanded `npm test` to run all provider test files.
+- No live provider requests, paid credits, media downloads, deployment or public release were performed.
+- Next: build secure job state/progress and storage boundaries, then add real provider adapters only after per-job approval and usage controls are ready.
