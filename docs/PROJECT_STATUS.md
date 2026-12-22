@@ -109,3 +109,12 @@ The previously discussed target is 10 January 2027. This is an ambitious beta ta
 - Expanded `npm test` to run all provider test files.
 - No live provider requests, paid credits, media downloads, deployment or public release were performed.
 - Next: build secure job state/progress and storage boundaries, then add real provider adapters only after per-job approval and usage controls are ready.
+
+
+## Video job lifecycle foundation (22 December 2026)
+- Added a provider-independent job state contract with queued, planning, voice generation, visual generation, rendering, completed, failed and cancelled states.
+- Job records carry an idempotency key, monotonic progress, safe error field, timestamps and a result reference for a completed MP4.
+- Transition validation prevents skipped stages, progress rollback, invalid terminal-state restarts and completion without a result reference.
+- Added offline tests for lifecycle, invalid transitions and completion/failure requirements.
+- This is a state-machine contract only. It is not yet a persistent database queue, authenticated job API, background worker, media storage implementation or live provider integration. No paid provider calls were made.
+- Next: connect persistent job storage and authenticated job endpoints, then implement approved provider adapters and private asset storage.
