@@ -1,6 +1,6 @@
 # Kreovio.ai — Project Master Record
 
-Last updated: 24 December 2026
+Last updated: 25 December 2026
 
 ## Repository
 - GitHub: https://github.com/bsamurya/kreovio-ai
@@ -22,7 +22,7 @@ Build a public, affordable AI video-creation platform:
 - Provider contracts, mock orchestration, local cost estimator and paid-generation guard.
 - Provider-independent video-job state machine with transition validation and tests.
 - Vercel project framework corrected to Next.js and output directory reset to automatic detection. Latest private preview deployment reached READY on 24 December 2026.
-- CI previously passed dependency audit, offline Hindi MP4 smoke test, provider/job tests, lint and production build.
+- CI on 25 December passed dependency audit, offline Hindi MP4 smoke test, provider/job tests, lint and production build (workflow run 51740291537, commit `f13a12e`).
 
 ## Video job storage/API foundation (24 December 2026)
 - Added a Supabase PostgREST-backed server-only job repository in `lib/jobs/store.mjs`.
@@ -30,6 +30,8 @@ Build a public, affordable AI video-creation platform:
 - Added authenticated `GET /api/jobs/[jobId]` to retrieve job status.
 - Added `docs/video-jobs.sql` with the table schema and Row Level Security enabled; no client-side table policies are created.
 - Added a storage configuration test and expanded `npm test` to include job tests.
+- Fixed the job lifecycle test expectation after CI exposed an incorrect assertion; all CI steps passed on 25 December.
+- Added handling for concurrent duplicate idempotency-key inserts so a request that loses the database unique-key race attempts to return the already-created job instead of reporting a generic outage.
 - Required environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `KREOVIO_JOBS_API_TOKEN`. They are intentionally blank in `.env.example`; the service-role key must never be exposed to browsers.
 - The database table and environment variables have NOT yet been configured in Vercel. Therefore persistent job endpoints are not yet operational in the hosted preview.
 - No live AI provider calls, paid credits, or public deployment were made.
@@ -43,7 +45,7 @@ Build a public, affordable AI video-creation platform:
 - Music/SFX generation, scene motion/transitions and authorized video URL ingestion.
 
 ## Next engineering steps
-1. Configure Supabase table and server-only environment variables for persistent job storage.
+1. Configure Supabase table and server-only environment variables for persistent job storage; this still requires the project owner to run the SQL and provide server-side credentials.
 2. Add ownership/authentication and background processing before enabling public job creation.
 3. Connect approved Hindi TTS and image-generation adapters; do not make paid calls without explicit approval.
 4. Store generated assets privately, render MP4, and connect Studio progress/download UI.
