@@ -44,6 +44,16 @@ export async function POST(request: NextRequest) {
     });
     return NextResponse.json({ job: stored, reused: false }, { status: 201 });
   } catch (error) {
+    // A concurrent request may win the unique idempotency-key insert race.
+    // Return that job rather than treating a legitimate retry as an outage.
+    if (error instanceof Error && error.message.includes("(409)")) {
+      try {
+        const existing = await findJobByIdempotencyKey(idempotencyKey);
+        if (existing) return NextResponse.json({ job: existing, reused: true });
+      } catch {
+        // Fall through to the generic storage error response.
+      }
+    }
     const message = error instanceof Error ? error.message : "Job storage unavailable.";
     return NextResponse.json({ error: message.includes("not configured") ? message : "Unable to create job." }, { status: 503 });
   }
