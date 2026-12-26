@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import AssetRenderPanel from "./components/AssetRenderPanel";
 
 type PlannedScene = { number: number; title: string; narration: string; estimatedSeconds: number; visualBrief: string };
 
@@ -121,6 +122,7 @@ export default function Home() {
             </div>
             {notice && <p className="notice" role="status">{notice}</p>}
             {scenes.length > 0 && <section className="scene-results" aria-live="polite"><h3>Draft scene plan</h3>{scenes.map((scene) => <article className="scene-card" key={scene.number}><strong>Scene {scene.number}: {scene.title}</strong><p>{scene.narration}</p><small>Estimated duration: {scene.estimatedSeconds}s</small><p className="scene-visual-brief"><strong>Visual direction draft:</strong> {scene.visualBrief}</p></article>)}</section>}
+            {scenes.length > 0 && <AssetRenderPanel scenes={scenes} format={format as "16:9" | "9:16" | "1:1"} />}
             <button className="primary-button" onClick={prepareProject} disabled={isPlanning}>
               {isPlanning ? "Preparing brief..." : "Prepare video brief"} <span>→</span>
             </button>
