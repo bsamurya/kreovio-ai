@@ -3,10 +3,11 @@ services:
     name: kreovio-render-worker
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: ./worker/Dockerfile
     dockerContext: ./worker
     healthCheckPath: /health
-    autoDeploy: false
+    autoDeployTrigger: off
     envVars:
       - key: KREOVIO_RENDER_TOKEN
         sync: false
