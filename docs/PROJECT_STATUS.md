@@ -1,6 +1,6 @@
 # Kreovio.ai — Project Master Record
 
-Last updated: 25 December 2026
+Last updated: 27 December 2026
 
 ## Repository
 - GitHub: https://github.com/bsamurya/kreovio-ai
@@ -18,7 +18,9 @@ Build a public, affordable AI video-creation platform:
 ## Current foundation
 - Next.js App Router + React + TypeScript project scaffold and responsive Kreovio Studio UI.
 - Script-to-scene planning API with validation, draft scene segmentation, duration estimates and style/format-aware visual direction briefs.
-- Private FFmpeg render worker and authenticated server-to-worker render API; render remains disabled by default.
+- Private FFmpeg render worker code and authenticated server-to-worker render API; render remains disabled by default. Studio now accepts per-scene image URLs and a voiceover URL and submits them for MP4 assembly.
+- Added a Render free-tier Docker Blueprint for controlled worker preview testing. The worker health check now verifies required configuration and the worker allows only one active render at a time.
+- Important hosting limitation: Render's free web service is internet-reachable (bearer-token protected, not private networking), has 512 MB RAM, sleeps after 15 minutes idle and may restart. This is test-only, not production-ready. The Blueprint has not been deployed and Vercel worker environment variables are not configured.
 - Provider contracts, mock orchestration, local cost estimator and paid-generation guard.
 - Provider-independent video-job state machine with transition validation and tests.
 - Vercel project framework corrected to Next.js and output directory reset to automatic detection. Latest private preview deployment reached READY on 24 December 2026.
@@ -35,6 +37,13 @@ Build a public, affordable AI video-creation platform:
 - Required environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `KREOVIO_JOBS_API_TOKEN`. They are intentionally blank in `.env.example`; the service-role key must never be exposed to browsers.
 - The database table and environment variables have NOT yet been configured in Vercel. Therefore persistent job endpoints are not yet operational in the hosted preview.
 - No live AI provider calls, paid credits, or public deployment were made.
+
+## 27 December 2026 progress
+- Connected the Studio scene plan to the existing MP4 render API and added a browser MP4 download flow.
+- Added Render Blueprint configuration and documented the exact Preview-only environment settings needed after a worker is created.
+- Hardened worker readiness reporting and serialized renders to one at a time.
+- CI passed for the Studio render-panel integration (workflow run 51930128731, commit `c024834`).
+- No worker service has been created/deployed; no image or voiceover providers are connected; no real Hindi MP4 has been rendered or playback-verified.
 
 ## Not implemented yet
 - Real AI image/video generation and natural Hindi voiceover provider adapters.
