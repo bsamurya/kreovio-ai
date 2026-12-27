@@ -16,6 +16,7 @@ const MAX_BODY_BYTES = 256 * 1024;
 const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
 const MAX_OUTPUT_BYTES = 250 * 1024 * 1024;
 const MAX_SCENES = 12;
+let renderInProgress = false;
 
 function sendJson(res, status, payload) {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
@@ -188,9 +189,19 @@ async function render(payload) {
 }
 
 const server = createServer(async (req, res) => {
-  if (req.method === "GET" && req.url === "/health") return sendJson(res, 200, { ok: true, service: "kreovio-render-worker" });
+  if (req.method === "GET" && req.url === "/health") {
+    const ready = Boolean(TOKEN && ALLOWED_HOSTS.size > 0);
+    return sendJson(res, ready ? 200 : 503, {
+      ok: ready,
+      service: "kreovio-render-worker",
+      ready,
+      renderInProgress
+    });
+  }
   if (req.method !== "POST" || req.url !== "/render") return sendJson(res, 404, { error: "Not found." });
   if (!TOKEN || req.headers.authorization !== `Bearer ${TOKEN}`) return sendJson(res, 401, { error: "Unauthorized." });
+  if (renderInProgress) return sendJson(res, 429, { error: "The render worker is busy. Please retry shortly." });
+  renderInProgress = true;
   try {
     const payload = await readJson(req);
     const video = await render(payload);
@@ -203,6 +214,8 @@ const server = createServer(async (req, res) => {
     res.end(video);
   } catch (error) {
     sendJson(res, 400, { error: error instanceof Error ? error.message : "Render failed." });
+  } finally {
+    renderInProgress = false;
   }
 });
 
