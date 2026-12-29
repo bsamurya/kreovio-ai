@@ -1,3 +1,5 @@
+import { validateRenderRequest } from "../../../worker/request-validation.mjs";
+
 export const runtime = "nodejs";
 export const maxDuration = 240;
 
@@ -31,39 +33,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid JSON request." }, { status: 400 });
   }
 
-  if (!payload || !Array.isArray(payload.scenes) || payload.scenes.length < 1 || payload.scenes.length > 12) {
-    return Response.json({ error: "Provide between 1 and 12 scenes." }, { status: 400 });
-  }
-
-  if (typeof payload.voiceoverUrl !== "string" || !payload.voiceoverUrl.trim()) {
-    return Response.json({ error: "A voiceover audio URL is required." }, { status: 400 });
+  const validationError = validateRenderRequest(payload);
+  if (validationError) {
+    return Response.json({ error: validationError }, { status: 400 });
   }
 
   const format = payload.format ?? "16:9";
-  if (!["16:9", "9:16", "1:1"].includes(format)) {
-    return Response.json({ error: "Unsupported video format." }, { status: 400 });
-  }
-
-  for (const scene of payload.scenes) {
-    if (
-      typeof scene.imageUrl !== "string" ||
-      typeof scene.narration !== "string" ||
-      !Number.isFinite(scene.durationSeconds) ||
-      scene.durationSeconds < 2 ||
-      scene.durationSeconds > 30
-    ) {
-      return Response.json(
-        { error: "Each scene needs an image URL, narration and a duration between 2 and 30 seconds." },
-        { status: 400 }
-      );
-    }
-  }
-
-  const totalDuration = payload.scenes.reduce((total, scene) => total + scene.durationSeconds, 0);
-  if (totalDuration > 180) {
-    return Response.json({ error: "A render is limited to 180 seconds." }, { status: 400 });
-  }
-
   let endpoint: URL;
   try {
     endpoint = new URL("/render", workerUrl);
