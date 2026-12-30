@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { validateRenderRequest } from "./request-validation.mjs";
 
 const PORT = Number(process.env.PORT || 8080);
 const TOKEN = process.env.KREOVIO_RENDER_TOKEN || "";
@@ -204,6 +205,8 @@ const server = createServer(async (req, res) => {
   renderInProgress = true;
   try {
     const payload = await readJson(req);
+    const validationError = validateRenderRequest(payload);
+    if (validationError) return sendJson(res, 400, { error: validationError });
     const video = await render(payload);
     res.writeHead(200, {
       "content-type": "video/mp4",
