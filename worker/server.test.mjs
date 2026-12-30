@@ -99,3 +99,39 @@ test("authorized render requests reject malformed JSON without invoking FFmpeg",
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), { error: "Invalid JSON body." });
 });
+
+test("authorized render requests reject invalid media URLs before rendering", async () => {
+  const { baseUrl } = await startWorker({ ALLOWED_MEDIA_HOSTS: "assets.example.com" });
+  const response = await fetch(`${baseUrl}/render`, {
+    method: "POST",
+    headers: {
+      authorization: "Bearer test-token",
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      format: "16:9",
+      voiceoverUrl: "http://assets.example.com/voice.mp3",
+      scenes: [{ imageUrl: "https://assets.example.com/scene.jpg", narration: "नमस्ते", durationSeconds: 5 }]
+    })
+  });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "A valid HTTPS voiceover audio URL is required." });
+});
+
+test("authorized render requests reject empty narration before rendering", async () => {
+  const { baseUrl } = await startWorker({ ALLOWED_MEDIA_HOSTS: "assets.example.com" });
+  const response = await fetch(`${baseUrl}/render`, {
+    method: "POST",
+    headers: {
+      authorization: "Bearer test-token",
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      format: "16:9",
+      voiceoverUrl: "https://assets.example.com/voice.mp3",
+      scenes: [{ imageUrl: "https://assets.example.com/scene.jpg", narration: " ", durationSeconds: 5 }]
+    })
+  });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "Scene 1 narration must contain 1–5000 characters." });
+});
